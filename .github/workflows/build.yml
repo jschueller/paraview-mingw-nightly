@@ -7,18 +7,18 @@ on:
     - cron: '0 0 * * 4'
 
 jobs:
-  vtk-git:
+  om:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Build
-        run: docker pull openturns/archlinux-mingw && docker run --rm -e MAKEFLAGS='-j4' -v `pwd`:/io openturns/archlinux-mingw sh -c "yay -Syu mingw-w64-vtk-git --noconfirm"
+        run: docker pull openturns/archlinux-base && docker run --rm -e MAKEFLAGS='-j4' -v `pwd`:/io openturns/archlinux-base sh -c "yay -Syu openmodelica --noconfirm && omc --version && OMSimulator --help && cd /tmp && curl -O https://raw.githubusercontent.com/OpenModelica/OpenModelica/refs/heads/master/OMCompiler/Examples/Circle.mo && omc --export-fmu Circle.mo && cmake -E md5sum Circle.fmu && OMSimulator Circle.fmu"
 
-  paraview-git:
+  om-git:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Build
-        run: docker pull openturns/archlinux-mingw && docker run --rm -e MAKEFLAGS='-j4' -v `pwd`:/io openturns/archlinux-mingw sh -c "yay -Syu mingw-w64-paraview-git --noconfirm"
+        run: docker pull openturns/archlinux-base && docker run --rm -e MAKEFLAGS='-j4' -v `pwd`:/io openturns/archlinux-base sh -c "yay -Syu openmodelica-git --noconfirm && omc --version && OMSimulator --help && cd /tmp && curl -O https://raw.githubusercontent.com/OpenModelica/OpenModelica/refs/heads/master/OMCompiler/Examples/Circle.mo && omc --export-fmu Circle.mo && cmake -E md5sum Circle.fmu && OMSimulator Circle.fmu"
 
 
